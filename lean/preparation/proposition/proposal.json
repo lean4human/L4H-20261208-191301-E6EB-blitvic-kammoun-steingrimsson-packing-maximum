@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K,m,j$ be integers with $K\\ge 2$, $1\\le m<K$, $2m\\le K$, and $j\\ge 1$.",
+      "id": "parameters",
+      "lean_fragment": "∀ K m j : ℕ, 2 ≤ K → 1 ≤ m → m < K → 2 * m ≤ K → 1 ≤ j →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pattern $\\pi$ is a permutation of $\\{1,\\ldots,K\\}$. Call it compatible if its length-$m$ prefix and suffix are order-isomorphic.",
+      "id": "compatible-patterns",
+      "lean_fragment": "Function.Injective p ∧\n    ∀ a b : Fin m,\n      (entry p a.val < entry p b.val ↔\n        entry p (K - m + a.val) < entry p (K - m + b.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $C(\\pi,m,j)$ for the number of permutations $\\sigma$ of $\\{1,\\ldots,K+(j-1)(K-m)\\}$",
+      "id": "counted-permutations",
+      "lean_fragment": "{w : Equiv.Perm (Fin (K + (j - 1) * (K - m))) // Packs p m j w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $0\\le t<j$ and every $1\\le a,b\\le K$,\n$$\n\\sigma_{t(K-m)+a}<\\sigma_{t(K-m)+b}\\quad\\Longleftrightarrow\\quad \\pi_a<\\pi_b.\n$$\nAdditional occurrences at other starting positions are allowed.",
+      "id": "prescribed-windows",
+      "lean_fragment": "∀ t : Fin j, ∀ a b : Fin K,\n    (w (windowIndex K m j t a) < w (windowIndex K m j t b) ↔ p a < p b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for each such triple $(K,m,j)$ there is a compatible pattern $\\rho$ with prefix $(1,3,\\ldots,2m-1)$ and suffix $(2,4,\\ldots,2m)$ such that $C(\\pi,m,j)\\le C(\\rho,m,j)$ for every compatible pattern $\\pi$. The middle entries of $\\rho$ may be ordered arbitrarily.",
+      "id": "maximum-attainment",
+      "lean_fragment": "∃ rho : Fin K → Fin K,\n      BKSPackingMaximum.Admissible rho m ∧ BKSPackingMaximum.Prescribed rho m ∧\n      ∀ pi : Fin K → Fin K, BKSPackingMaximum.Admissible pi m →\n        BKSPackingMaximum.count pi m j ≤ BKSPackingMaximum.count rho m j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e715c802677885eb51b322835a328dea67711729",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a precise maximum-attainment assertion over the source's whole domain. The equality case K = 8, m = 4 with two windows refutes the proposed rule through exact counts 9 and 8.",
+      "credit": "Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson posed Conjecture 7.1 and proved the packing and linear-extension bijection in Theorem 5.3. TrureTuring contributors established the Lean refutation at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "motivation": "The authors asked whether the smallest alternating end ranks maximize the number of permutations covered by a repeated consecutive pattern at a fixed overlap and number of prescribed windows.",
+      "statement": "Let $K,m,j$ be integers with $K\\ge 2$, $1\\le m<K$, $2m\\le K$, and $j\\ge 1$. A pattern $\\pi$ is a permutation of $\\{1,\\ldots,K\\}$. Call it compatible if its length-$m$ prefix and suffix are order-isomorphic.\n\nWrite $C(\\pi,m,j)$ for the number of permutations $\\sigma$ of $\\{1,\\ldots,K+(j-1)(K-m)\\}$ such that for every $0\\le t<j$ and every $1\\le a,b\\le K$,\n$$\n\\sigma_{t(K-m)+a}<\\sigma_{t(K-m)+b}\\quad\\Longleftrightarrow\\quad \\pi_a<\\pi_b.\n$$\nAdditional occurrences at other starting positions are allowed.\n\nThe conjecture asserts that for each such triple $(K,m,j)$ there is a compatible pattern $\\rho$ with prefix $(1,3,\\ldots,2m-1)$ and suffix $(2,4,\\ldots,2m)$ such that $C(\\pi,m,j)\\le C(\\rho,m,j)$ for every compatible pattern $\\pi$. The middle entries of $\\rho$ may be ordered arbitrarily.",
+      "title": "Blitvić–Kammoun–Steingrímsson Conjecture 7.1 on maximum permutation packing counts"
+    },
+    "zh": {
+      "contribution": "目标精确表述原文全部参数范围内的取极值断言。边界情形 K = 8、m = 4、j = 2 的两个准确计数为 9 和 8，从而否证该规则。",
+      "credit": "Natasha Blitvić、Mohammed Slim Kammoun 与 Einar Steingrímsson 提出猜想 7.1，并在定理 5.3 证明装填与线性扩张之间的双射。TrureTuring 贡献者在固定提交 b89bb4cfce96ac716857dc8d6ff588befbf65ffd 给出 Lean 否证。",
+      "motivation": "作者询问，固定重叠长度和指定窗口数时，按最小名次交错排列的两端能否使被重复连续模式覆盖的排列数达到最大。",
+      "statement": "设 $K,m,j$ 为整数，满足 $K\\ge 2$、$1\\le m<K$、$2m\\le K$ 且 $j\\ge 1$。模式 $\\pi$ 是 $\\{1,\\ldots,K\\}$ 的一个排列。若它的长度为 $m$ 的前缀与后缀序同构，就称它为相容模式。\n\n记 $C(\\pi,m,j)$ 为 $\\{1,\\ldots,K+(j-1)(K-m)\\}$ 的全体排列中，满足下述条件的排列 $\\sigma$ 的个数。对所有 $0\\le t<j$ 和所有 $1\\le a,b\\le K$ 均要求\n$$\n\\sigma_{t(K-m)+a}<\\sigma_{t(K-m)+b}\\quad\\Longleftrightarrow\\quad \\pi_a<\\pi_b.\n$$\n允许在其他起点出现额外的模式。\n\n猜想断言，对每一组这样的 $(K,m,j)$，都存在相容模式 $\\rho$，其前缀为 $(1,3,\\ldots,2m-1)$，后缀为 $(2,4,\\ldots,2m)$，且对每个相容模式 $\\pi$ 都有 $C(\\pi,m,j)\\le C(\\rho,m,j)$。$\\rho$ 的中间各项可以按任意顺序排列。",
+      "title": "Blitvić–Kammoun–Steingrímsson 猜想 7.1：排列装填数的最大值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-191301-E6EB-blitvic-kammoun-steingrimsson-packing-maximum",
+  "review_scope": {
+    "boundary_cases": "The middle is empty when 2m = K. For j = 1 there is one window. For m = 1 each length-one end is order-isomorphic to the other.",
+    "correspondence": {
+      "conclusion": "For each allowed triple a pattern with the prescribed odd prefix and even suffix attains a greatest count among the compatible patterns.",
+      "correspondence": "Index and rank shifts give the same permutation domain and all window comparisons. The existential prescribed pattern and universal comparison encode greatest-count attainment. Lemma 3.6 proves equal counts across all orders of the middle entries.",
+      "definitions": "Definitions 2.1, 2.2, 2.5 and 2.6 with Remark 2.7 specify the one-line permutations, order isomorphism and packing count. Definition 3.3 and the next paragraph give the ends and standing compatibility condition.",
+      "hypotheses": "K ≥ 2, 1 ≤ m < K, 2m ≤ K, j ≥ 1, and compatibility of the patterns at overlap m.",
+      "reviewer": "site-review-vljob8re6AYP64k3aJmnw5xuEkZMK6ZjOOuX_2ZLvYU",
+      "scope": "The whole Conjecture 7.1, §7 item 4, p. 47, including 2m = K.",
+      "source_statement": "Blitvić, Kammoun and Steingrímsson, Permutations, Pattern Covers, Posets and Positivity: Part I: Patterns and Posets, arXiv:2610.29846v1 (21 October 2026), §7 item 4, Conjecture 7.1, p. 47."
+    },
+    "dependencies": "The target uses Mathlib and the source definitions above. The refutation uses the fixed TrureTuring PackingMaximumRefutation.result, compiled with the frozen Target.lean.",
+    "domains": "Natural parameters with positive source bounds. Finite permutation patterns and permutations of length K+(j−1)(K−m).",
+    "nonvacuity": "The prescribed family exists by filling its middle with ranks 2m+1 through K. The exact counts in the refutation are positive.",
+    "preparer": "site-publication-e715c802677885eb51b322835a328dea67711729",
+    "reviewer": "site-review-vljob8re6AYP64k3aJmnw5xuEkZMK6ZjOOuX_2ZLvYU",
+    "source_sha256": "7689b4e71b85860aac37979df2217a3665b93b66850b391fe0c917cb5dfe42f2",
+    "target_digest": "83337a97f536929c04fb3eb89b4f31565447b507d1478918e7e1553f3d4f64b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Natasha Blitvić",
+      "Mohammed Slim Kammoun",
+      "Einar Steingrímsson"
+    ],
+    "locator": "§7, item 4, Conjecture 7.1, p. 47. Definitions 2.2 and 2.6, Remark 2.7, and Definition 3.3 fix the counting domain.",
+    "path": "README.md",
+    "prior_credit": "Blitvić, Kammoun and Steingrímsson posed Conjecture 7.1 and established the packing–linear-extension bijection in Theorem 5.3. TrureTuring proved a refutation of the full maximum-attainment assertion at K = 8, m = 4 and j = 2, by exact counts of 9 for 13472568 and 8 for the unique prescribed pattern 13572468.",
+    "revision": "e715c802677885eb51b322835a328dea67711729",
+    "sha256": "7689b4e71b85860aac37979df2217a3665b93b66850b391fe0c917cb5dfe42f2"
+  },
+  "source_digest": "7689b4e71b85860aac37979df2217a3665b93b66850b391fe0c917cb5dfe42f2",
+  "sources": {
+    "README.md": {
+      "sha256": "7689b4e71b85860aac37979df2217a3665b93b66850b391fe0c917cb5dfe42f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- The zero-based entry of a finite word, with a default for indices outside it. -/\ndef BKSPackingMaximum.entry {n : ℕ} (w : Fin n → Fin n) (i : ℕ) : ℕ :=\n  (List.ofFn fun k => (w k).val).getD i 0\n\n/-- Position a in the prescribed window t of a permutation of the required length. -/\ndef BKSPackingMaximum.windowIndex (K m j : ℕ) (t : Fin j) (a : Fin K) :\n    Fin (K + (j - 1) * (K - m)) :=\n  ⟨t.val * (K - m) + a.val, by\n    have ht : t.val ≤ j - 1 := by omega\n    have hm := Nat.mul_le_mul_right (K - m) ht\n    omega⟩\n\n/-- Agreement of strict comparisons at every prescribed start. Extra occurrences are allowed. -/\ndef BKSPackingMaximum.Packs {K : ℕ} (p : Fin K → Fin K) (m j : ℕ)\n    (w : Fin (K + (j - 1) * (K - m)) → Fin (K + (j - 1) * (K - m))) : Prop :=\n  ∀ t : Fin j, ∀ a b : Fin K,\n    (w (windowIndex K m j t a) < w (windowIndex K m j t b) ↔ p a < p b)\n\n/-- The actual permutations of the required length which satisfy the window comparisons. -/\ndef BKSPackingMaximum.SourcePacking {K : ℕ} (p : Fin K → Fin K) (m j : ℕ) :=\n  {w : Equiv.Perm (Fin (K + (j - 1) * (K - m))) // Packs p m j w}\n\nnoncomputable def BKSPackingMaximum.count {K : ℕ} (p : Fin K → Fin K) (m j : ℕ) : ℕ :=\n  Nat.card (SourcePacking p m j)\n\n/-- A permutation pattern whose prefix and suffix of length m are order-isomorphic. -/\ndef BKSPackingMaximum.Admissible {K : ℕ} (p : Fin K → Fin K) (m : ℕ) : Prop :=\n  Function.Injective p ∧\n    ∀ a b : Fin m,\n      (entry p a.val < entry p b.val ↔\n        entry p (K - m + a.val) < entry p (K - m + b.val))\n\n/-- In one-based ranks the prefix is 1, 3, …, 2m−1 and the suffix is 2, 4, …, 2m. -/\ndef BKSPackingMaximum.Prescribed {K : ℕ} (p : Fin K → Fin K) (m : ℕ) : Prop :=\n  (∀ a : Fin m, entry p a.val = 2 * a.val) ∧\n  (∀ a : Fin m, entry p (K - m + a.val) = 2 * a.val + 1)\n\n/-- Blitvić–Kammoun–Steingrímsson Conjecture 7.1, arXiv:2610.29846v1, §7 item 4. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ K m j : ℕ, 2 ≤ K → 1 ≤ m → m < K → 2 * m ≤ K → 1 ≤ j →\n    ∃ rho : Fin K → Fin K,\n      BKSPackingMaximum.Admissible rho m ∧ BKSPackingMaximum.Prescribed rho m ∧\n      ∀ pi : Fin K → Fin K, BKSPackingMaximum.Admissible pi m →\n        BKSPackingMaximum.count pi m j ≤ BKSPackingMaximum.count rho m j\n",
+    "state": "preparing",
+    "target_digest": "83337a97f536929c04fb3eb89b4f31565447b507d1478918e7e1553f3d4f64b8"
+  },
+  "target_id": "proposition"
+}
