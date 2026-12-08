@@ -24,6 +24,30 @@
           "value": "这一猜想给出一条统一的取极值规则，适用于每组允许的模式长度、重叠长度及指定窗口数。由定理 5.3，它也可表述为交错的端部秩能否使相应装填偏序的线性扩张数达到最大。"
         }
       },
+      "review": {
+        "boundary_cases": "The middle is empty when 2m = K. For j = 1 there is one window. For m = 1 each length-one end is order-isomorphic to the other.",
+        "correspondence": {
+          "conclusion": "For each allowed triple a pattern with the prescribed odd prefix and even suffix attains a greatest count among the compatible patterns.",
+          "correspondence": "Index and rank shifts give the same permutation domain and all window comparisons. The existential prescribed pattern and universal comparison encode greatest-count attainment. Lemma 3.6 proves equal counts across all orders of the middle entries.",
+          "definitions": "Definitions 2.1, 2.2, 2.5 and 2.6 with Remark 2.7 specify the one-line permutations, order isomorphism and packing count. Definition 3.3 and the next paragraph give the ends and standing compatibility condition.",
+          "hypotheses": "K ≥ 2, 1 ≤ m < K, 2m ≤ K, j ≥ 1, and compatibility of the patterns at overlap m.",
+          "reviewer": "site-review-vljob8re6AYP64k3aJmnw5xuEkZMK6ZjOOuX_2ZLvYU",
+          "scope": "The whole Conjecture 7.1, §7 item 4, p. 47, including 2m = K.",
+          "source_statement": "Blitvić, Kammoun and Steingrímsson, Permutations, Pattern Covers, Posets and Positivity: Part I: Patterns and Posets, arXiv:2610.29846v1 (21 October 2026), §7 item 4, Conjecture 7.1, p. 47."
+        },
+        "dependencies": "The target uses Mathlib and the source definitions above. The refutation uses the fixed TrureTuring PackingMaximumRefutation.result, compiled with the frozen Target.lean.",
+        "domains": "Natural parameters with positive source bounds. Finite permutation patterns and permutations of length K+(j−1)(K−m).",
+        "evidence": {
+          "audit_sha256": "388533ab1f510a666a85ddc001aac220fef3c4d32ab83e549616b4f83d6fd48f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "341db09d4a6905e117d2cd3ebaa451fd633dc621ebd44ea46d5cd21c147ce4df"
+        },
+        "nonvacuity": "The prescribed family exists by filling its middle with ranks 2m+1 through K. The exact counts in the refutation are positive.",
+        "preparer": "site-publication-e715c802677885eb51b322835a328dea67711729",
+        "reviewer": "site-review-vljob8re6AYP64k3aJmnw5xuEkZMK6ZjOOuX_2ZLvYU",
+        "source_sha256": "7689b4e71b85860aac37979df2217a3665b93b66850b391fe0c917cb5dfe42f2",
+        "target_digest": "83337a97f536929c04fb3eb89b4f31565447b507d1478918e7e1553f3d4f64b8"
+      },
       "source": {
         "authors": [
           "Natasha Blitvić",
@@ -36,7 +60,7 @@
         "revision": "e715c802677885eb51b322835a328dea67711729",
         "sha256": "7689b4e71b85860aac37979df2217a3665b93b66850b391fe0c917cb5dfe42f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "83337a97f536929c04fb3eb89b4f31565447b507d1478918e7e1553f3d4f64b8"
     }
   }
