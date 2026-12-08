@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The equality 2m = K and the case j = 1 both occur in the quantified domain.",
+      "clause": "parameters",
+      "conclusion": "The proposed rule must hold for every triple in the source domain.",
+      "definitions": "The positive integral domain admits the natural-number representation. Doubling m gives the exact comparison with K/2.",
+      "dependencies": "The parameter bounds come directly from the definitions and the conjecture.",
+      "hypotheses": "Definitions 2.5 and 2.6 supply 2 ≤ K, 1 ≤ m < K and 1 ≤ j. Conjecture 7.1 adds m ≤ K/2.",
+      "nonvacuity": "The refutation uses the allowed triple K = 8, m = 4, j = 2.",
+      "quantifiers": "Each natural triple satisfying the hypotheses is quantified before the maximizing pattern is chosen.",
+      "scope_and_credit": "Blitvić, Kammoun and Steingrímsson, arXiv:2610.29846v1, Definition 2.6 and §7 item 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the order comparison is automatic. At 2m = K the two ends partition the pattern.",
+      "clause": "compatible-patterns",
+      "conclusion": "The admissible patterns are exactly those with order-isomorphic ends under the paper's standing assumption.",
+      "definitions": "An injective endomap of Fin K is bijective. Admissible checks every strict comparison in both length-m ends with zero-based indices.",
+      "dependencies": "Source Definitions 2.1, 2.2 and 3.3. Lemmas 3.8 and 3.10 preserve counts when simultaneously sorting compatible ends and swapping them.",
+      "hypotheses": "Since m < K, all accessed entries lie inside the pattern. The out-of-range default has no effect.",
+      "nonvacuity": "Both 13472568 and 13572468 have increasing four-letter ends. In general the prescribed ends are increasing and the unused ranks can fill the middle.",
+      "quantifiers": "Every prospective maximizing pattern and every comparison pattern must be admissible.",
+      "scope_and_credit": "The source's compatibility assumption follows Definition 3.3 on page 12. The maximization is equivalent over all compatible patterns and over the normalized representatives in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j = 1 the carrier has length K and a fixed pattern admits exactly one permutation.",
+      "clause": "counted-permutations",
+      "conclusion": "Each qualifying permutation contributes one to the count.",
+      "definitions": "SourcePacking is a subtype of permutations of Fin n and count is its Nat.card. Adding one to the ranks and positions identifies it with the paper's one-line notation.",
+      "dependencies": "Source Definitions 2.1 and 2.6. Theorem 5.3 supplies the packing and linear-extension bijection.",
+      "hypotheses": "Membership in the subtype requires the window comparisons in Packs.",
+      "nonvacuity": "At K = 8, m = 4, j = 2 the carrier has length 12. The independent count gives 9 and 8 packings for the two patterns.",
+      "quantifiers": "For each given pattern and parameters, the count ranges over all actual permutations of the exact indicated length.",
+      "scope_and_credit": "The original counting domain is the set of permutations in Definition 2.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 1 the only start is 1. For j = 2, K = 8 and m = 4 the starts are 1 and 5.",
+      "clause": "prescribed-windows",
+      "conclusion": "The predicate requires every prescribed occurrence and permits other occurrences.",
+      "definitions": "The position t(K−m)+a in Fin n is the zero-based counterpart of (2.1). The biconditional expresses the relative order of the full window.",
+      "dependencies": "Definition 2.2, Definition 2.6, equation (2.1) and Remark 2.7.",
+      "hypotheses": "Every t is less than j and the endpoint of the last window is inside Fin n by the windowIndex bound.",
+      "nonvacuity": "The two independent window chains at the refuting triple have linear extensions.",
+      "quantifiers": "All prescribed windows and all pairs of indices in each window are quantified.",
+      "scope_and_credit": "The same definition of packing underlies the conjecture and the paper's counting examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At 2m = K the middle is empty and the prescribed family has a single pattern.",
+      "clause": "maximum-attainment",
+      "conclusion": "The inequality in the target gives exactly maximum attainment by the prescribed family. Lemma 3.6 gives equal counts for all its possible middle orders.",
+      "definitions": "Prescribed fixes the zero-based even prefix ranks and odd suffix ranks. Injectivity leaves the unused ranks in the middle.",
+      "dependencies": "Conjecture 7.1 and Lemma 3.6. The independent Lean check identifies the target definitionally with the fixed TrureTuring claim.",
+      "hypotheses": "Since 2m ≤ K, the prescribed ends are disjoint and the specified ranks are available.",
+      "nonvacuity": "At (8,4,2) the unique prescribed pattern 13572468 has count 8 and the compatible competitor 13472568 has count 9. This contradicts the universal assertion.",
+      "quantifiers": "For each admissible triple some prescribed admissible rho has count at least that of every admissible pi.",
+      "scope_and_credit": "Blitvić, Kammoun and Steingrímsson posed the conjecture in §7 item 4 on p. 47. The subsequent full refutation is the TrureTuring theorem PackingMaximumRefutation.result at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "341db09d4a6905e117d2cd3ebaa451fd633dc621ebd44ea46d5cd21c147ce4df",
+  "repository": "lean4human/L4H-20261208-191301-E6EB-blitvic-kammoun-steingrimsson-packing-maximum",
+  "reviewer_operation": "site-review-vljob8re6AYP64k3aJmnw5xuEkZMK6ZjOOuX_2ZLvYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The theorem text on p. 47 and its introductory paragraph give the universal maximum rule for (K,m,j). The input domain and regularly prescribed count follow from Definitions 2.1, 2.2, 2.5 and 2.6, Remark 2.7 and the standing assumption after Definition 3.3. The frozen manuscript and both submitted language versions encode those definitions. Lemmas 3.8 and 3.10 allow every compatible comparison pattern to be transformed to increasing ends with the first prefix rank smaller than the first suffix rank while preserving the count. Lemma 3.6 makes the attainable count independent of the middle order. The source includes 2m = K, where the middle is empty. The frozen target admits the exact fixed Lean disproof at that boundary, with a compatible competitor giving 9 packings against 8 for the unique prescribed pattern.",
+  "source_digest": "7689b4e71b85860aac37979df2217a3665b93b66850b391fe0c917cb5dfe42f2",
+  "target_id": "proposition"
+}
